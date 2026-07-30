@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "demo-hacker-news",
+  "name": "Hacker News",
+  "systemImage": "flame",
+  "badge": "LIVE",
+  "stationBug": "HN",
+  "pollIntervalSeconds": 120,
+  "rotateIntervalSeconds": 10,
+  "request": {
+    "url": "https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=10",
+    "method": "GET",
+    "headers": {}
+  },
+  "mapping": {
+    "heroTitle": "$.hits[0].title",
+    "heroSubtitle": "$.hits[0].points",
+    "heroSubtitleSuffix": " pts",
+    "heroSubtitleExtra": "$.hits[0].author",
+    "meta": "$.hits[0].num_comments",
+    "metaSuffix": " comments",
+    "rows": {
+      "path": "$.hits",
+      "id": "$.objectID",
+      "title": "$.title",
+      "subtitle": "$.author",
+      "trailing": "$.points",
+      "trailingSuffix": " pts",
+      "meta": "$.num_comments",
+      "metaSuffix": " comments",
+      "limit": 10
+    },
+    "accentNumericPath": "$.hits[0].points"
+  }
+}
